@@ -1,0 +1,45 @@
+---
+layout: base.njk
+title: Home
+description: Guangzhou Hailizhou Trading Co., Ltd. - wholesale sourcing from China. Used Japanese auto parts, refurbished SSDs, electronic components, copier and printer parts, computer parts and perfume OEM. Send an inquiry for stock and quotation.
+---
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Guangzhou, China</p>
+      <h1>Wholesale sourcing from China for overseas buyers</h1>
+      <p class="lead">Used Japanese auto parts, refurbished SSDs, electronic components, office equipment parts, computer parts and perfume OEM. Browse the catalog, send an inquiry, and we will reply with stock and a quotation.</p>
+      <p><a class="btn" href="{{ '/products/' | url }}">Browse all products</a> <a class="btn btn-ghost" href="{{ '/contact/' | url }}">Contact us</a></p>
+    </div>
+    <div class="hero-art" aria-hidden="true"><img src="{{ '/images/hero.svg' | url }}" alt="" width="520" height="380"></div>
+  </div>
+</section>
+
+<section class="section"><div class="wrap">
+  <h2>Product categories</h2>
+  <div class="grid-cards">
+  {% for c in collections.categoryList %}
+    <a class="card" href="{{ c.url | url }}">
+      <img src="{{ c.data.image | url }}" alt="{{ c.data.title }}" loading="lazy" width="400" height="300">
+      <div class="card-body"><h3>{{ c.data.title }}</h3><p class="muted">{{ c.data.summary }}</p></div>
+    </a>
+  {% endfor %}
+  </div>
+</div></section>
+
+<section class="section alt"><div class="wrap">
+  <h2>How ordering works</h2>
+  <ol class="steps">
+    <li><strong>Inquiry</strong><span>Tell us the products and quantities you need.</span></li>
+    <li><strong>Stock &amp; quotation</strong><span>We confirm stock and send you a quotation.</span></li>
+    <li><strong>Agree terms</strong><span>Both sides confirm the details and we issue a proforma invoice.</span></li>
+    <li><strong>Pay by wire</strong><span>Pay in USD or EUR by bank wire (T/T) as stated on the proforma invoice.</span></li>
+  </ol>
+  <p><a href="{{ '/ordering-and-payment/' | url }}">Read the full ordering and payment process &rarr;</a></p>
+</div></section>
+
+<section class="section"><div class="wrap cta">
+  <h2>Looking for something specific?</h2>
+  <p class="lead">Send us the part, model or capacity you need. {{ site.location }}.</p>
+  <p><a class="btn" href="{{ '/contact/' | url }}">Send an inquiry</a> <a class="btn btn-ghost" href="https://wa.me/{{ site.whatsappNumber }}" target="_blank" rel="noopener">WhatsApp us</a></p>
+</div></section>

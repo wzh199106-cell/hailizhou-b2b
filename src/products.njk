@@ -1,0 +1,18 @@
+---
+layout: base.njk
+title: All Products
+description: Browse all product categories and listed products from Guangzhou Hailizhou Trading. Contact us for stock and quotation.
+permalink: /products/
+---
+<section class="page-hero"><div class="wrap"><h1>All Products</h1><p class="lead">{{ "Contact us for stock and quotation" }}. Prices and availability are confirmed by quotation.</p></div></section>
+<div class="wrap section">
+{% for c in collections.categoryList %}
+  {% set items = collections.productList | inCategory(c | slugOf) %}
+  <div class="cat-block">
+    <div class="cat-head"><h2><a href="{{ c.url | url }}">{{ c.data.title }}</a></h2><a href="{{ c.url | url }}">View category &rarr;</a></div>
+    {% if items.length %}
+    <div class="grid-cards">{% for p in items %}{% include "product-card.njk" %}{% endfor %}</div>
+    {% else %}<p class="notice">No products listed here yet. <a href="{{ c.url | url }}">Send us your requirements.</a></p>{% endif %}
+  </div>
+{% endfor %}
+</div>

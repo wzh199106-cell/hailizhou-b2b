@@ -1,0 +1,25 @@
+---
+layout: base.njk
+---
+{% set cat = collections.categoryList | findBySlug(category) %}
+{% set productName = title %}
+<div class="wrap section">
+  <nav class="crumbs"><a href="{{ '/' | url }}">Home</a> / <a href="{{ '/products/' | url }}">All Products</a> / <a href="{{ ('/category/' + category + '/') | url }}">{{ cat.data.title if cat else category }}</a> / {{ title }}</nav>
+  <div class="product-layout">
+    <div class="gallery">
+      {% if images and images.length %}
+        {% for img in images %}<img src="{{ img | url }}" alt="{{ title }}" {% if loop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>{% endfor %}
+      {% else %}
+        <img src="{{ (cat.data.image if cat else '/images/placeholder-generic.svg') | url }}" alt="{{ title }}">
+        <p class="fineprint">Illustrative placeholder image. Actual items may differ; ask us for current photos.</p>
+      {% endif %}
+    </div>
+    <div>
+      <h1>{{ title }}</h1>
+      <p class="quote-note big">Contact us for stock and quotation</p>
+      <div class="prose">{{ content | safe }}</div>
+      <p><a class="btn" href="#inquiry">Request a quotation</a> <a class="btn btn-ghost" href="https://wa.me/{{ site.whatsappNumber }}?text={{ ('Hello, I am interested in: ' + title) | urlencode }}" target="_blank" rel="noopener">Ask on WhatsApp</a></p>
+    </div>
+  </div>
+  <section id="inquiry" class="panel">{% include "inquiry-form.njk" %}</section>
+</div>

@@ -1,0 +1,20 @@
+---
+layout: base.njk
+---
+{% set productName = title %}
+<section class="page-hero"><div class="wrap">
+  <nav class="crumbs"><a href="{{ '/' | url }}">Home</a> / <a href="{{ '/products/' | url }}">All Products</a> / {{ title }}</nav>
+  <h1>{{ title }}</h1>
+  <p class="lead">{{ summary }}</p>
+</div></section>
+<div class="wrap section">
+  <div class="prose">{{ content | safe }}</div>
+  {% set items = collections.productList | inCategory(page.fileSlug if not slug else slug) %}
+  {% if items.length %}
+  <h2>Products</h2>
+  <div class="grid-cards">{% for p in items %}{% include "product-card.njk" %}{% endfor %}</div>
+  {% else %}
+  <p class="notice">Product listings for this category are being updated. Please send us your requirements and we will reply with what is available.</p>
+  {% endif %}
+  <section id="inquiry" class="panel">{% include "inquiry-form.njk" %}</section>
+</div>

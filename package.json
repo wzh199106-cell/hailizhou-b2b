@@ -1,0 +1,23 @@
+{
+  "name": "hailizhou-b2b",
+  "version": "1.0.0",
+  "description": "Guangzhou Hailizhou Trading B2B catalog",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wzh199106-cell/hailizhou-b2b.git"
+  },
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/wzh199106-cell/hailizhou-b2b/issues"
+  },
+  "homepage": "https://github.com/wzh199106-cell/hailizhou-b2b#readme",
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "gray-matter": "^4.0.3"
+  },
+  "private": true
+}

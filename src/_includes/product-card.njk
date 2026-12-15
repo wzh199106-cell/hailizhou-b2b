@@ -1,0 +1,11 @@
+<a class="card product-card" href="{{ p.url | url }}">
+  {% set cat = collections.categoryList | findBySlug(p.data.category) %}
+  {% set img = p.data.images[0] if p.data.images and p.data.images.length else (cat.data.image if cat else '/images/placeholder-generic.svg') %}
+  <img src="{{ img | url }}" alt="{{ p.data.title }}" loading="lazy" width="400" height="300">
+  <div class="card-body">
+    <span class="tag">{{ cat.data.title if cat }}</span>
+    <h3>{{ p.data.title }}</h3>
+    <p class="muted">{{ p.data.summary }}</p>
+    <span class="quote-note">Contact us for stock and quotation</span>
+  </div>
+</a>

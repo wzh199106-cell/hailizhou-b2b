@@ -1,0 +1,21 @@
+---
+layout: base.njk
+title: Contact Us
+description: Contact Guangzhou Hailizhou Trading Co., Ltd. by email, WhatsApp or the inquiry form. Guangzhou, China.
+permalink: /contact/
+---
+{% set productName = '' %}
+<section class="page-hero"><div class="wrap"><h1>Contact Us</h1><p class="lead">Send an inquiry and we will reply with stock and a quotation.</p></div></section>
+<div class="wrap section contact-grid">
+  <div>
+    <h2>Details</h2>
+    <p><strong>{{ site.companyEn }}</strong><br><span class="muted">{{ site.companyZh }}</span></p>
+    <ul class="plain contact-list">
+      <li><strong>Email:</strong> <a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+      <li><strong>WhatsApp:</strong> <a href="https://wa.me/{{ site.whatsappNumber }}" target="_blank" rel="noopener">{{ site.whatsappDisplay }}</a></li>
+      <li><strong>Location:</strong> {{ site.location }}</li>
+    </ul>
+    <p class="muted">Please include the product, quantity and destination country so we can quote faster.</p>
+  </div>
+  <section id="inquiry" class="panel">{% include "inquiry-form.njk" %}</section>
+</div>

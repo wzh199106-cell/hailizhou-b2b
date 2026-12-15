@@ -1,0 +1,18 @@
+<form class="inquiry-form" data-endpoint="{{ site.formEndpoint }}" data-email="{{ site.email }}" data-wa="{{ site.whatsappNumber }}" data-page="{{ page.url | url | absUrl(site) }}" novalidate>
+  <h2>Send an inquiry</h2>
+  <p class="muted">Tell us what you need. We will confirm stock and send a quotation by email or WhatsApp.</p>
+  <div class="grid-2">
+    <label>Name *<input name="name" type="text" required autocomplete="name"></label>
+    <label>Company<input name="company" type="text" autocomplete="organization"></label>
+    <label>Country *<input name="country" type="text" required autocomplete="country-name"></label>
+    <label>Email *<input name="email" type="email" required autocomplete="email"></label>
+    <label>WhatsApp (with country code)<input name="whatsapp" type="tel" placeholder="+254 ..." autocomplete="tel"></label>
+    <label>Quantity<input name="quantity" type="text" placeholder="e.g. 100 pcs"></label>
+  </div>
+  <label>Product of interest *<input name="product" type="text" required value="{{ productName or '' }}"></label>
+  <label>Message *<textarea name="message" rows="5" required placeholder="Models, specifications, target quantity, shipping destination..."></textarea></label>
+  <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+  <button class="btn" type="submit">Send inquiry</button>
+  <div class="form-status" role="status" aria-live="polite" hidden></div>
+  <p class="fineprint">By sending this form you agree to our <a href="{{ '/privacy/' | url }}">Privacy Policy</a>. Your details are emailed to us and are not published.</p>
+</form>
